@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habitudes de vie favorables à la santé</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4fb;--card:#fff;--text:#1f1d2b;--muted:#5d5a70;--accent:#6b3fa0;--blue:#2a76a8;--ok:#1d7a46;--okbg:#e3f5ea;--ko:#b3261e;--kobg:#fdeae8;--line:#ddd8ea;--orange:#f05a3c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17151f;--card:#221f2e;--text:#f1eff8;--muted:#b0acc4;--accent:#b794e6;--blue:#6bb6e3;--ok:#6fd49a;--okbg:#17372a;--ko:#ff8a80;--kobg:#3d1f1d;--line:#3a3550;--orange:#ff8a6b}}
+:root[data-theme="dark"]{--bg:#17151f;--card:#221f2e;--text:#f1eff8;--muted:#b0acc4;--accent:#b794e6;--blue:#6bb6e3;--ok:#6fd49a;--okbg:#17372a;--ko:#ff8a80;--kobg:#3d1f1d;--line:#3a3550;--orange:#ff8a6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;color:var(--accent);margin:.2rem 0}
+.intro{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q{font-weight:600;margin:0 0 10px}
+.btns{display:flex;gap:10px}
+.btns button{flex:1;padding:12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--text);font-size:1rem;cursor:pointer}
+.btns button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.btns button:disabled{cursor:default;opacity:.9}
+.name{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name input{flex:1;min-width:160px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.prog div{height:100%;width:0;background:var(--accent);transition:width .2s}
+.go{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;margin:14px 0}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.res{border-radius:10px;padding:10px 12px;margin-top:10px}
+.res.ok{background:var(--okbg);border-left:5px solid var(--ok)}
+.res.ko{background:var(--kobg);border-left:5px solid var(--ko)}
+.score{font-size:1.3rem;font-weight:700;text-align:center}
+.hidden{display:none}
+.doc{border:2px solid var(--blue);border-radius:12px;overflow:hidden}
+.doc h2{margin:0;background:var(--blue);color:#fff;padding:12px 16px;font-size:1.2rem}
+.doc .in{padding:4px 16px 12px}
+.doc h3{margin:14px 0 2px;color:var(--blue);font-size:1rem;text-transform:uppercase}
+.doc p{margin:0}
+.gloss{border-left:5px solid var(--orange);padding:8px 12px;margin-top:14px;background:var(--bg)}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Adopte les bons réflexes pour rester en bonne santé</h1>
+<p class="intro">Réponds à chaque affirmation par Vrai ou Faux. Tu verras les bonnes réponses à la fin, puis tu pourras relire le document.</p>
+
+<div class="card name"><label for="prenom"><b>Ton prénom :</b></label><input id="prenom" type="text" autocomplete="off" placeholder="Écris ton prénom"></div>
+
+<div id="quiz"></div>
+<div class="prog" aria-hidden="true"><div id="bar"></div></div>
+<p id="count" class="intro"></p>
+<button id="submit" class="go" disabled>Valider mes réponses</button>
+
+<section id="results" class="hidden">
+  <div class="card"><div class="score" id="score"></div></div>
+  <div id="corr"></div>
+  <button id="showdoc" class="go">Relire le document « Adopte ces bonnes habitudes »</button>
+</section>
+
+<section id="doc" class="hidden">
+  <div class="doc">
+    <h2>Adopte ces bonnes habitudes pour te protéger des cancers !</h2>
+    <div class="in">
+      <p style="margin-top:12px">Malheureusement, personne n’est à l’abri du cancer. Mais grâce à des habitudes de vie saines, près de la moitié des cancers pourraient être évités. Voici quelques réflexes à adopter dès maintenant pour multiplier tes chances de rester en bonne santé.</p>
+      <h3>Mange de tout</h3>
+      <p>Bien manger n’est pas si compliqué ! Il suffit de manger un peu de tout, en limitant les aliments trop gras ou trop sucrés. Concernant les fruits et légumes, c’est à volonté ! Tu peux aussi les consommer en compotes, purées ou gaspachos… Privilégie aussi les aliments riches en <b>fibres</b>, comme les pâtes, le riz ou le pain aux céréales complètes.</p>
+      <h3>Quitte ton canapé</h3>
+      <p>En pratiquant une activité physique au moins 60 minutes par jour, ton corps grandira mieux et sera plus résistant. Si tu aimes peu le sport, fais du sport un jeu ! Tu peux danser avec ta famille ou tes amis, faire la course pour aller à l’école, jouer au foot… Peu importe l’activité, l’essentiel est de bouger tous les jours.</p>
+      <h3>Écoute le médecin</h3>
+      <p>Les rendez-vous chez le médecin permettent de <b>prévenir</b> de nombreuses maladies : ne les oublie pas ! Le médecin vérifie que tout va bien, te donne des conseils pour rester en bonne santé et s’assure aussi que tes vaccins sont à jour, notamment celui contre les HPV.</p>
+      <h3>Attention au soleil</h3>
+      <p>Mettre de la crème solaire, même avec un indice élevé, ne te permet pas de t’exposer sans danger. Il faut éviter le plein soleil en préférant l’ombre et prévoir des vêtements qui vont te protéger la peau : tee-shirt à manches longues, chapeau à bord large et lunettes de soleil, même à la plage.</p>
+      <h3>Le tabac est ton ennemi !</h3>
+      <p>Lors d’une soirée ou même à la sortie du collège, tu risques d’être un jour tenté de fumer une cigarette ou d’essayer une cigarette électronique. Si tes copains se mettent à fumer et se trouvent intéressants, dis-toi que tu n’as rien à y gagner, au contraire. Tu risques d’y laisser ta santé et ton porte-monnaie. Et puis, fumer sent mauvais, donne mauvaise haleine et favorise les boutons d’acné !</p>
+      <h3>Pas besoin d’alcool pour faire la fête</h3>
+      <p>Quand on boit quelques gorgées d’alcool pour la première fois, les effets sont immédiats. On voit flou, on perd un peu l’équilibre, on se sent d’un coup fatigué… Si l’on boit plus souvent et davantage, les effets deviennent plus graves : on vomit, on perd le contrôle de soi, on se ridiculise à raconter ou à faire n’importe quoi et parfois on perd la mémoire. En évitant ce piège, tu préserves non seulement ta santé, mais aussi ta liberté et une bonne image de toi.</p>
+      <div class="gloss"><b>Fibre</b> : ici, élément favorisant la digestion et limitant l’absorption des glucides (type de sucres).<br><b>Prévenir</b> : ici, prendre des précautions pour éviter quelque chose.</div>
+    </div>
+  </div>
+  <p class="intro" style="margin-top:12px">Source : INCa – Édition 2025, Mon Quotidien Découvertes.</p>
+  <button id="again" class="go ghost">Recommencer le questionnaire</button>
+</section>
+</main>
+
+<script>
+const Q=[
+{t:"Il n’est pas grave de fumer une cigarette de temps en temps.",a:false,e:"Même de temps en temps, fumer met ta santé en danger. Le tabac est ton ennemi !"},
+{t:"Les coups de soleil, principalement dans l’enfance, augmentent le risque de cancers de la peau à l’âge adulte.",a:true,e:"Les coups de soleil pris pendant l’enfance augmentent le risque de cancers de la peau plus tard."},
+{t:"La crème solaire est le moyen le plus efficace pour se protéger du soleil.",a:false,e:"La crème ne permet pas de s’exposer sans danger. Il faut surtout éviter le plein soleil : ombre, tee-shirt à manches longues, chapeau à bord large et lunettes de soleil."},
+{t:"Une fois que tu es bronzé, tu n’as plus besoin de te protéger.",a:false,e:"Même bronzé, il faut continuer à se protéger : on ne peut jamais s’exposer au soleil sans danger."},
+{t:"La consommation d’alcool augmente le risque de développer un cancer.",a:true,e:"L’alcool fait partie des habitudes à éviter : il met ta santé en danger, en plus de ses effets immédiats."},
+{t:"Manger au moins 5 fruits et légumes par jour diminue le risque de cancers.",a:true,e:"Pour les fruits et légumes, c’est à volonté ! Frais, en compotes, purées ou gaspachos."},
+{t:"Une alimentation équilibrée, c’est manger seulement des légumes et du poisson.",a:false,e:"Bien manger, c’est manger un peu de tout, en limitant les aliments trop gras ou trop sucrés."},
+{t:"Pour profiter de tous les bienfaits de l’activité physique, il faut en pratiquer au moins 1 heure chaque jour.",a:true,e:"Il faut au moins 60 minutes d’activité physique par jour. Peu importe l’activité, l’essentiel est de bouger tous les jours."}
+];
+const ans=Array(Q.length).fill(null);
+const $=id=>document.getElementById(id);
+const quiz=$("quiz");
+Q.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<p class="q">${i+1}/ ${q.t}</p><div class="btns"><button data-i="${i}" data-v="true" aria-pressed="false">Vrai</button><button data-i="${i}" data-v="false" aria-pressed="false">Faux</button></div>`;
+  quiz.appendChild(d);
+});
+function upd(){
+  const n=ans.filter(x=>x!==null).length;
+  $("bar").style.width=(100*n/Q.length)+"%";
+  $("count").textContent=n+" réponse"+(n>1?"s":"")+" sur "+Q.length;
+  $("submit").disabled=n<Q.length;
+}
+quiz.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const i=+b.dataset.i;ans[i]=b.dataset.v==="true";
+  b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  upd();
+});
+$("submit").onclick=()=>{
+  let s=0;const c=$("corr");c.innerHTML="";
+  Q.forEach((q,i)=>{
+    const ok=ans[i]===q.a;if(ok)s++;
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML=`<p class="q">${i+1}/ ${q.t}</p><p>Ta réponse : <b>${ans[i]?"Vrai":"Faux"}</b></p><div class="res ${ok?"ok":"ko"}"><b>${ok?"✔ Bonne réponse":"✘ Mauvaise réponse"} — c’est ${q.a?"VRAI":"FAUX"}.</b><br>${q.e}</div>`;
+    c.appendChild(d);
+  });
+  const p=$("prenom").value.trim();
+  $("score").textContent=(p?p+", tu":"Tu")+" as "+s+" bonne"+(s>1?"s":"")+" réponse"+(s>1?"s":"")+" sur "+Q.length;
+  quiz.classList.add("hidden");$("submit").classList.add("hidden");$("count").classList.add("hidden");document.querySelector(".prog").classList.add("hidden");
+  $("results").classList.remove("hidden");window.scrollTo(0,0);
+};
+$("showdoc").onclick=()=>{$("doc").classList.remove("hidden");$("showdoc").classList.add("hidden");$("doc").scrollIntoView({behavior:"smooth"})};
+$("again").onclick=()=>{
+  ans.fill(null);quiz.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  ["results","doc"].forEach(x=>$(x).classList.add("hidden"));$("showdoc").classList.remove("hidden");
+  quiz.classList.remove("hidden");$("submit").classList.remove("hidden");$("count").classList.remove("hidden");document.querySelector(".prog").classList.remove("hidden");
+  upd();window.scrollTo(0,0);
+};
+upd();
+</script>
+</body>
+</html>
