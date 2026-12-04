@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J’ai compris le chapitre 2 – Les micro-organismes</title>
+<style>
+:root{--bg:#f7f1ee;--card:#fff;--tx:#1d2733;--mut:#5b6773;--ac:#2f6f9f;--ok:#1f8a4c;--okb:#e0f4e8;--ko:#c0392b;--kob:#fbe4e1;--bd:#d9dee3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171c22;--card:#212932;--tx:#eef1f4;--mut:#a3adb8;--ac:#6fb2e0;--ok:#5ad28a;--okb:#1d3a2a;--ko:#ff8a7a;--kob:#432522;--bd:#38424d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171c22;--card:#212932;--tx:#eef1f4;--mut:#a3adb8;--ac:#6fb2e0;--ok:#5ad28a;--okb:#1d3a2a;--ko:#ff8a7a;--kob:#432522;--bd:#38424d;color-scheme:dark}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:1.3rem;margin:8px 0 4px;color:var(--ac)}.sub{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.q{font-weight:650;margin:0 0 12px}.n{color:var(--mut);font-size:.85rem;margin-bottom:6px}
+.o{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:11px 13px;margin:8px 0;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}.o.sel{border-color:var(--ac)}
+.o.ok{border-color:var(--ok);background:var(--okb)}.o.ko{border-color:var(--ko);background:var(--kob)}
+.fb{margin-top:12px;padding:11px 13px;border-radius:10px;font-size:.95rem}.fb.ok{background:var(--okb)}.fb.ko{background:var(--kob)}
+.btn{margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.score{font-size:2.2rem;font-weight:700;text-align:center;margin:6px 0}
+.rev{margin:6px 0;padding:8px 12px;border-left:4px solid var(--ko);background:var(--kob);border-radius:6px;font-size:.92rem}
+</style></head><body><main>
+<h1>J’ai compris le chapitre 2 ?</h1>
+<p class="sub">Les micro-organismes autour de nous · 5e · 10 questions</p>
+<div class="bar"><i id="pb" style="width:0"></i></div>
+<div class="card" id="c"></div>
+</main>
+<script>
+var Q=[
+["Qu’est-ce qu’un micro-organisme ?",["Un organisme visible à l’œil nu mais très petit","Un organisme invisible à l’œil nu, observable au microscope","Un organisme qui rend toujours malade","Un organisme qui vit uniquement dans l’eau"],1,"Un micro-organisme est microscopique : il faut un microscope pour l’observer."],
+["Quelle affirmation sur les micro-organismes est correcte ?",["Tous les micro-organismes sont dangereux","Certains sont utiles (aliments, digestion), d’autres sont inoffensifs, d’autres sont pathogènes","Ils sont tous visibles à l’œil nu","Ils vivent uniquement dans l’eau"],1,"Les interactions entre l’Homme et les micro-organismes sont multiples : utiles, inoffensifs ou pathogènes. On en trouve partout (air, eau, aliments, peau…)."],
+["Qu’est-ce qu’un micro-organisme pathogène ?",["Un micro-organisme qui peut causer une maladie","Un micro-organisme utilisé pour faire du fromage","Un micro-organisme présent seulement dans l’air","Un micro-organisme qui ne se multiplie jamais"],0,"Pathogène = qui peut rendre malade."],
+["Pourquoi la peau est-elle une barrière naturelle ?",["Une seule couche de cellules et du mucus","Plusieurs couches de cellules, du sébum et de la sueur","Des cils vibratiles qui évacuent les microbes","Elle tue les microbes avec des antibiotiques"],1,"Mucus et cils vibratiles, ce sont les muqueuses, pas la peau."],
+["Comment les muqueuses (ex. le nez) se protègent-elles ?",["Elles fabriquent du mucus et ont des cils vibratiles","Elles fabriquent du sébum et de la sueur","Elles sont totalement imperméables","Elles contiennent des antiseptiques"],0,"Le mucus piège les microbes et les cils vibratiles les évacuent."],
+["Quelle est la différence entre contamination et infection ?",["C’est la même chose","Contamination = multiplication ; infection = entrée","Contamination = entrée des microbes ; infection = leur multiplication","La contamination arrive après les symptômes"],2,"D’abord les microbes entrent (contamination), puis ils se multiplient (infection). Les symptômes ne sont pas systématiques."],
+["Le Dr Match se lave les mains et met une charlotte avant d’opérer. Quelle méthode utilise-t-il ?",["L’antisepsie","L’asepsie","La vaccination","Les antibiotiques"],1,"L’asepsie regroupe les méthodes préventives qui évitent l’entrée des microbes."],
+["Tu as une coupure au genou. Que fais-tu pour limiter le risque d’infection ?",["Je prends des antibiotiques tout de suite","Je me fais vacciner contre la grippe","Je nettoie la plaie avec un antiseptique","Je ne fais rien"],2,"L’antiseptique élimine les micro-organismes sur la plaie : c’est l’antisepsie."],
+["Pourquoi le médecin ne prescrit-il pas d’antibiotique pour un rhume (infection virale) ?",["Ils sont trop chers","Les antibiotiques agissent uniquement contre les bactéries, pas contre les virus","Ils tuent les virus trop lentement","Le rhume n’est pas une maladie"],1,"Les antibiotiques ne sont efficaces que contre les infections bactériennes."],
+["Pourquoi se faire vacciner protège aussi les personnes non vaccinées ?",["Le vaccin passe d’une personne à l’autre","Plus il y a de vaccinés, moins le microbe circule : l’épidémie est limitée","Le vaccin soigne les malades","Le vaccin remplace l’asepsie"],1,"C’est la protection collective : le vaccin protège la personne vaccinée et limite la circulation du microbe."]
+];
+var i=0,score=0,wrong=[],c=document.getElementById("c"),pb=document.getElementById("pb"),done=false,pick=-1;
+function show(){
+ pb.style.width=(i/Q.length*100)+"%";pick=-1;done=false;
+ var q=Q[i],h='<div class="n">Question '+(i+1)+' / '+Q.length+'</div><p class="q">'+q[0]+'</p>';
+ q[1].forEach(function(t,k){h+='<button class="o" data-k="'+k+'">'+t+'</button>'});
+ h+='<div id="fb"></div><button class="btn" id="go" disabled>Valider</button>';
+ c.innerHTML=h;
+ c.querySelectorAll(".o").forEach(function(b){b.onclick=function(){if(done)return;pick=+b.dataset.k;c.querySelectorAll(".o").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");document.getElementById("go").disabled=false}});
+ document.getElementById("go").onclick=go;
+}
+function go(){
+ var q=Q[i],btn=document.getElementById("go");
+ if(!done){
+  done=true;var ok=pick===q[2];
+  if(ok)score++;else wrong.push(i);
+  c.querySelectorAll(".o").forEach(function(b,k){b.disabled=true;if(k===q[2])b.classList.add("ok");else if(k===pick)b.classList.add("ko")});
+  document.getElementById("fb").innerHTML='<div class="fb '+(ok?"ok":"ko")+'"><b>'+(ok?"Bravo !":"Pas tout à fait.")+'</b> '+q[3]+'</div>';
+  btn.textContent=i<Q.length-1?"Question suivante":"Voir mon résultat";
+ }else{i++;if(i<Q.length)show();else end()}
+}
+function end(){
+ pb.style.width="100%";
+ var m=score>=9?"Super, tu as très bien compris le chapitre !":score>=7?"Bien ! Quelques points à revoir ci-dessous.":score>=5?"C’est un début. Relis ton cours sur les points ci-dessous.":"Reprends le cours et refais le quiz, tu vas y arriver !";
+ var h='<div class="score">'+score+' / '+Q.length+'</div><p style="text-align:center">'+m+'</p>';
+ if(wrong.length){h+='<p><b>À revoir :</b></p>';wrong.forEach(function(k){h+='<div class="rev"><b>'+Q[k][0]+'</b><br>'+Q[k][3]+'</div>'})}
+ h+='<button class="btn" id="re">Recommencer</button>';
+ c.innerHTML=h;
+ document.getElementById("re").onclick=function(){i=0;score=0;wrong=[];show()};
+}
+show();
+</script></body></html>
