@@ -155,5 +155,13 @@
     "slug": "mochapitre",
     "chemin": "/qcm/5e/mochapitre/",
     "date": "2026-12-04T08:34:39.248Z"
+  },
+  {
+    "titre": "Pois de Mendel",
+    "domaine": "Génétique",
+    "niveau": "4e",
+    "slug": "pois-de-mendel-adapte",
+    "chemin": "/qcm/4e/pois-de-mendel-adapte/",
+    "date": "2026-12-09T20:25:00.069Z"
   }
 ]
