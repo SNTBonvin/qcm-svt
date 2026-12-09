@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pois de Mendel adapté</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+/* Layout: one centred column, one question per screen; a row of 20 peas in a pod shows progress.
+   Body face is Atkinson Hyperlegible (made for readability, kind to dys readers); pea green = progress, flower violet = actions. */
+:root{
+  --bg:#F6F5FA; --surface:#FFFFFF; --ink:#1F1A33; --ink-2:#585270; --line:#D9D4E8;
+  --violet:#5B34A6; --on-violet:#FFFFFF; --violet-text:#5B34A6; --violet-soft:#ECE6F8;
+  --pod:#3F7D4E; --field:#F1EEF9;
+  --ok:#1F6B3A; --ok-soft:#E1F1E6; --mid:#8A5600; --mid-soft:#FBEFD5; --bad:#A8231B; --bad-soft:#FBE3E0;
+  --focus:#1F6FEB;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14111F; --surface:#1D1930; --ink:#EEEAF8; --ink-2:#B4ADCB; --line:#352F4F;
+    --violet:#B79CF0; --on-violet:#17122B; --violet-text:#C7B3F5; --violet-soft:#2A2244;
+    --pod:#7FCB91; --field:#262040;
+    --ok:#8FD7A3; --ok-soft:#1B2E22; --mid:#F0C26A; --mid-soft:#3A2C12; --bad:#FF9A92; --bad-soft:#3B1D1B;
+    --focus:#7FB0FF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14111F; --surface:#1D1930; --ink:#EEEAF8; --ink-2:#B4ADCB; --line:#352F4F;
+  --violet:#B79CF0; --on-violet:#17122B; --violet-text:#C7B3F5; --violet-soft:#2A2244;
+  --pod:#7FCB91; --field:#262040;
+  --ok:#8FD7A3; --ok-soft:#1B2E22; --mid:#F0C26A; --mid-soft:#3A2C12; --bad:#FF9A92; --bad-soft:#3B1D1B;
+  --focus:#7FB0FF; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:1.2rem; line-height:1.9; letter-spacing:.02em; word-spacing:.1em;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px 56px;
+}
+.wrap{max-width:42rem; margin:0 auto}
+.top{display:flex; align-items:center; gap:14px; margin-bottom:22px}
+.top svg{flex:none}
+h1{font-family:var(--font-display); font-weight:700; font-size:1.7rem; line-height:1.15; margin:0; text-wrap:balance}
+.sub{color:var(--ink-2); font-size:.95rem}
+h2{font-family:var(--font-display); font-weight:600; font-size:1.35rem; line-height:1.3; margin:0 0 12px; text-wrap:balance}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:clamp(18px,4vw,30px)}
+.chromo-a{fill:var(--field); stroke:var(--ink-2); stroke-width:1.5}
+.band-v{fill:var(--violet)} .band-w{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.2}
+
+.peas{display:grid; grid-template-columns:repeat(15,1fr); gap:4px; margin:0 0 8px}
+.pea{aspect-ratio:1; border-radius:50%; border:2px solid var(--pod); background:transparent}
+.pea.done{background:var(--pod)}
+.pea.now{border-color:var(--violet); background:var(--violet-soft)}
+.meta{display:flex; justify-content:space-between; gap:4px 12px; flex-wrap:wrap; color:var(--ink-2); font-size:.9rem; margin-bottom:20px}
+.sec{font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--violet-text); margin:0 0 8px}
+.prompt{font-size:1.35rem; line-height:1.6; margin:0 0 6px; font-weight:700; text-wrap:pretty}
+.prompt:focus{outline:none}
+.hint{margin:0 0 14px; color:var(--ink-2); font-size:.95rem}
+.q{margin-top:16px; display:flex; flex-direction:column; gap:18px}
+
+fieldset.grp{border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:8px}
+fieldset.grp legend{padding:0; margin-bottom:6px; font-weight:700}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.opt{display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--line); border-radius:10px; cursor:pointer; background:var(--surface)}
+.opt:hover{background:var(--field)}
+.opt input{flex:none; width:1.2rem; height:1.2rem; margin:.2rem 0 0; accent-color:var(--violet)}
+.opt:has(input:checked){border-color:var(--violet); background:var(--violet-soft)}
+.opt:focus-within{outline:3px solid var(--focus); outline-offset:2px}
+
+textarea,select,input[type=text]{font:inherit; color:var(--ink); background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px}
+textarea{width:100%; resize:vertical; min-height:7rem; line-height:1.5}
+select{max-width:100%; min-width:9.5rem}
+td select,th select{width:100%; min-width:7.5rem}
+@media (max-width:520px){th,td{padding:8px}}
+input.blank{background:var(--field); border-radius:8px; border-color:var(--violet); width:11.5rem; max-width:100%; padding:4px 10px; margin:2px 2px}
+input.blank.sm{width:9rem}
+textarea:focus,select:focus,input[type=text]:focus{outline:3px solid var(--focus); outline-offset:1px}
+.fill{margin:0; line-height:2.5}
+.tw{overflow-x:auto; max-width:100%}
+table{border-collapse:collapse; width:100%}
+th,td{border:1.5px solid var(--line); padding:10px 12px; text-align:left; vertical-align:middle}
+thead th{background:var(--field)}
+tbody th{font-weight:400}
+.pair{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center}
+.pair label{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+
+.actions{margin-top:26px; display:flex; flex-direction:column; gap:12px}
+.btn{font:inherit; font-weight:700; padding:12px 22px; border-radius:10px; border:2px solid var(--violet); background:var(--violet); color:var(--on-violet); cursor:pointer}
+.btn.ghost{background:transparent; color:var(--violet-text)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.confirm{border:1.5px solid var(--violet); background:var(--violet-soft); border-radius:12px; padding:16px}
+.confirm p{margin:0 0 12px; font-weight:700}
+.confirm .row{display:flex; flex-wrap:wrap; gap:10px}
+.note{margin:0; color:var(--ink-2); font-size:.9rem}
+
+.rules{margin:0 0 20px; padding-left:1.2rem; display:flex; flex-direction:column; gap:6px}
+.fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:14px; margin-bottom:22px}
+.fields label{display:flex; flex-direction:column; gap:6px; font-weight:700}
+.fields input{font-weight:400; width:100%}
+.warn{margin:14px 0 0; color:var(--mid); font-size:.92rem}
+
+.who{color:var(--ink-2); margin:0 0 6px}
+.score{font-family:var(--font-display); font-weight:700; font-size:clamp(3.6rem,15vw,5.8rem); line-height:1; margin:6px 0 4px; font-variant-numeric:tabular-nums}
+.score small{font-size:.45em; color:var(--ink-2); font-weight:600}
+.tiles{list-style:none; margin:20px 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr)); gap:8px}
+.tile{display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:2px 6px; padding:8px 10px; border-radius:10px; font-variant-numeric:tabular-nums; font-size:.92rem}
+.tile .tn{font-weight:700}
+.tile .tp{grid-column:1 / -1}
+.tile.full{background:var(--ok-soft); color:var(--ok)}
+.tile.mid{background:var(--mid-soft); color:var(--mid)}
+.tile.zero{background:var(--bad-soft); color:var(--bad)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--ink-2); font-size:.88rem; margin:0 0 6px}
+.copybox{margin:10px 0 0; padding:12px; border:1.5px dashed var(--line); border-radius:10px; font-size:.92rem; white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; background:var(--field)}
+@media (prefers-reduced-motion: no-preference){ .opt{transition:background .12s,border-color .12s} }
+</style>
+
+<div class="wrap" lang="fr">
+  <header class="top">
+    <svg width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Paire de chromosomes avec un allèle violet et un allèle blanc">
+      <rect class="chromo-a" x="7" y="3" width="12" height="38" rx="6"/>
+      <rect class="band-v" x="7" y="15" width="12" height="6"/>
+      <rect class="chromo-a" x="25" y="3" width="12" height="38" rx="6"/>
+      <rect class="band-w" x="25" y="15" width="12" height="6"/>
+    </svg>
+    <div>
+      <h1>Les pois de Mendel</h1>
+      <div class="sub">Questionnaire adapté, noté sur 20 · SVT, 4ème</div>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+/*DATA-START*/
+const nz=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));}p=c;}return p[n];}
+function wordIn(v,t){const n=nz(v);if(!n)return false;const tol=t.length<=4?0:1;return n.split(/[^a-z0-9]+/).some(w=>w&&lev(w,t)<=tol);}
+const has=(v,re)=>re.test(nz(v));
+const same=(arr,exp)=>Array.isArray(arr)&&arr.length===exp.length&&exp.every(i=>arr.includes(i));
+
+const shuf=a=>{const b=a.map((o,i)=>[o,i]);for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const fixedOpts=o=>o===YN||o===ALL||/^\d/.test(o[0]);
+function R(name,opts,legend){const ord=fixedOpts(opts)?opts.map((o,i)=>[o,i]):shuf(opts);return `<fieldset class="grp"><legend${legend?'':' class="sr"'}>${legend||'Réponse'}</legend>${ord.map(([o,i])=>`<label class="opt"><input type="radio" id="${name}_${i}" name="${name}" value="${i}"><span>${o}</span></label>`).join('')}</fieldset>`;}
+function C(name,opts,legend){const ord=shuf(opts);return `<fieldset class="grp"><legend${legend?'':' class="sr"'}>${legend||'Réponse'}</legend>${ord.map(([o,i])=>`<label class="opt"><input type="checkbox" id="${name}_${i}" name="${name}" value="${i}"><span>${o}</span></label>`).join('')}</fieldset>`;}
+function T(name,rows,label){return `<div><label class="sr" for="${name}">${label||'Ta réponse'}</label><textarea id="${name}" name="${name}" rows="${rows||4}" placeholder="Écris ta réponse ici" spellcheck="false"></textarea></div>`;}
+function B(name,label,sm){return `<input class="blank${sm?' sm':''}" type="text" id="${name}" name="${name}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${label}">`;}
+function SEL(name,opts,label,mix){const ord=mix?shuf(opts):opts.map((o,i)=>[o,i]);return `<select id="${name}" name="${name}" aria-label="${label}"><option value="">Choisis…</option>${ord.map(([o,i])=>`<option value="${i}">${o}</option>`).join('')}</select>`;}
+function TBL(head,rows){return `<div class="tw"><table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+
+const SECTIONS=[
+  `1 · J'observe les croisements de Mendel (Doc 1)`,
+  `2 · Je rappelle ce que je sais`,
+  `3 · J'étudie l'origine de la couleur des fleurs (Doc 2)`,
+  `4 · Je comprends la 1ère génération`,
+  `5 · J'explique la 2ème génération`
+];
+const G3=['violet / violet','violet / blanc','blanc / blanc'];
+const G4=['violet / violet','violet / blanc','blanc / violet','blanc / blanc'];
+const YN=['Oui','Non'];
+const ALL=['violet','blanc','violet et blanc'];
+
+const Q=[
+/*1*/{k:1,sec:0,prompt:`Quelle est la couleur des fleurs des deux parents ?`,hint:`Coche les 2 bonnes réponses.`,
+ render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs roses','Fleurs jaunes'],'Couleur des parents'),
+ parts:[{w:1,g:a=>same(a.p,[0,1])}]},
+/*2*/{k:1,sec:0,prompt:`Quelle est la couleur des fleurs de la 1ère génération ?`,
+ render:()=>R('c',['Toutes violettes','Toutes blanches','Violet clair (un mélange)','Violettes et blanches']),
+ parts:[{w:1,g:a=>a.c===0}]},
+/*3*/{k:1,sec:0,prompt:`Que devient le caractère « blanc » en 1ère génération ? Revient-il en 2ème génération ?`,
+ render:()=>R('a',['Il disparaît','Il reste visible chez la moitié des plantes','Il se mélange au violet'],'En 1ère génération, le blanc…')+R('b',YN,'Revient-il en 2ème génération ?'),
+ parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===0}]},
+/*4*/{k:1,sec:0,prompt:`Une plante violette a des descendants blancs. Que peux-tu en déduire ?`,
+ render:()=>R('t',['Elle a changé de couleur','Elle a un allèle blanc, mais il est caché','Les descendants viennent d\'une autre plante','Elle n\'a aucune information « blanc »']),
+ parts:[{w:1,g:a=>a.t===1}]},
+/*5*/{k:1,sec:1,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
+ render:()=>`<p class="fill">Un gène est un morceau de ${SEL('a',['chromosome','cellule','noyau','protéine'],'premier mot à choisir',1)} qui porte une ${SEL('b',['information','couleur','cellule','maladie'],'deuxième mot à choisir',1)}.</p>`,
+ parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===0}]},
+/*6*/{k:1,sec:2,prompt:`Combien d'exemplaires du gène « couleur » possède chaque cellule ? Où sont-ils ?`,
+ render:()=>R('n',['1 exemplaire','2 exemplaires','3 exemplaires','4 exemplaires'],'Nombre d\'exemplaires')+R('o',['Les deux sur le même chromosome','Un sur chaque chromosome de la paire','Dans le cytoplasme de la cellule'],'Où sont-ils ?'),
+ parts:[{w:.5,g:a=>a.n===1},{w:.5,g:a=>a.o===1}]},
+/*7*/{k:1,sec:2,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
+ render:()=>`<p class="fill">Les versions d'un même gène s'appellent des ${SEL('a',['allèles','chromosomes','phénotypes','génotypes'],'mot à choisir 1',1)}. Ici, il y a l'${SEL('b',['allèle','ovule','ADN','embryon'],'mot à choisir 2',1)} violet et l'${SEL('c',['allèle','ovule','ADN','embryon'],'mot à choisir 3',1)} blanc.</p>`,
+ parts:[{w:.5,g:a=>a.a===0},{w:.25,g:a=>a.b===0},{w:.25,g:a=>a.c===0}]},
+/*8*/{k:1,sec:3,prompt:`Une cellule reproductrice (pollen, ovule) contient 1 ou 2 exemplaires du gène ? Pourquoi ?`,hint:`Indice : c'est comme la reproduction humaine.`,
+ render:()=>R('n',['1 exemplaire','2 exemplaires'],'Nombre d\'exemplaires')+R('p',['Pour avoir deux fois plus de gènes à chaque génération','Un seul parent transmet son gène','Pour ressembler à un seul parent','Chaque parent en donne 1 : à la fécondation, le descendant en a 2'],'Pourquoi ?'),
+ parts:[{w:.5,g:a=>a.n===0},{w:.5,g:a=>a.p===3}]},
+/*9*/{k:1,sec:3,prompt:`On croise un parent violet (violet / violet) et un parent blanc (blanc / blanc). Quel allèle donne chaque parent ?`,
+ render:()=>R('a',ALL,'Le parent violet donne l\'allèle…')+R('b',ALL,'Le parent blanc donne l\'allèle…'),
+ parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===1}]},
+/*10*/{k:2,sec:3,prompt:`Quels allèles ont les plantes de 1ère génération ? Complète le tableau.`,hint:`Complète la dernière ligne avec les listes.`,
+ render:()=>TBL(['Phénotype de la fleur','Génotype de la fleur'],[['Fleur violette','violet / violet'],['Fleur blanche','blanc / blanc'],[`Fleur de 1ère génération : ${SEL('f',['violette','blanche','violet clair'],'Phénotype des fleurs de 1ère génération')}`,SEL('g',G3,'Génotype des plantes de 1ère génération')]]),
+ parts:[{w:.5,g:a=>a.f===0},{w:.5,g:a=>a.g===1}]},
+/*11*/{k:2,sec:3,prompt:`Ces plantes sont violettes mais ont un allèle blanc. Que se passe-t-il quand les deux allèles sont présents ?`,
+ render:()=>R('t',['L\'allèle blanc s\'exprime, l\'allèle violet est masqué','Les deux s\'expriment : la fleur est violet clair','L\'allèle violet s\'exprime, l\'allèle blanc est masqué','Les deux allèles disparaissent']),
+ parts:[{w:1,g:a=>a.t===2}]},
+/*12*/{k:1,sec:4,prompt:`Deux plantes de 1ère génération (violet / blanc) sont croisées. Quels allèles peut transmettre chacune ?`,
+ render:()=>R('t',['Uniquement l\'allèle violet','Uniquement l\'allèle blanc','Soit l\'allèle violet, soit l\'allèle blanc','Les deux allèles à la fois']),
+ parts:[{w:1,g:a=>a.t===2}]},
+/*13*/{k:2,sec:4,prompt:`Complète l'échiquier de croisement : choisis le génotype de chaque case.`,hint:`Les parents sont deux plantes violet / blanc.`,
+ render:()=>TBL(['Cellules reproductrices','violet','blanc'],[['violet',SEL('a',G4,'violet avec violet'),SEL('b',G4,'violet avec blanc')],['blanc',SEL('c',G4,'blanc avec violet'),SEL('d',G4,'blanc avec blanc')]]),
+ parts:[{w:.25,g:a=>a.a===0},{w:.25,g:a=>a.b===1||a.b===2},{w:.25,g:a=>a.c===1||a.c===2},{w:.25,g:a=>a.d===3}]},
+/*14*/{k:2,sec:4,prompt:`Quelles fleurs obtient-on en 2ème génération ? Pour avoir une fleur blanche, quel allèle faut-il recevoir de chaque parent ?`,
+ render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs violet clair'],'Fleurs obtenues (coche toutes les bonnes réponses)')+R('a',['Un allèle violet de chaque parent','Un allèle blanc de chaque parent','Un allèle blanc d\'un seul parent'],'Pour avoir une fleur blanche, il faut…'),
+ parts:[{w:.5,g:a=>same(a.p,[0,1])},{w:.5,g:a=>a.a===1}]},
+/*15*/{k:2,sec:4,prompt:`Pourquoi le « blanc » a-t-il disparu en 1ère génération, puis est revenu en 2ème génération ?`,hint:`Choisis une réponse pour chaque partie.`,
+ render:()=>R('a',['L\'allèle blanc a été détruit','L\'allèle blanc est resté présent, caché par l\'allèle violet','L\'allèle blanc est devenu un allèle violet'],'Pourquoi a-t-il disparu en 1ère génération ?')+R('b',['Certaines plantes reçoivent un allèle violet de chaque parent','Une mutation recrée l\'allèle blanc','Certaines plantes reçoivent un allèle blanc de chaque parent : rien ne le cache'],'Pourquoi revient-il en 2ème génération ?'),
+ parts:[{w:.5,g:a=>a.a===1},{w:.5,g:a=>a.b===2}]}
+];
+function score(q,a){let p=0;q.parts.forEach(x=>{const f=x.g(a);p+=x.w*(f===true?1:f===false?0:(+f||0));});return Math.round(p*(q.k||1)*100)/100;}
+const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
+/*DATA-END*/
+
+const KEY='pois-mendel-dys-v1';
+let canStore=true;
+function load(){try{const s=localStorage.getItem(KEY);const o=s?JSON.parse(s):null;return o&&Array.isArray(o.res)?o:null;}catch(e){canStore=false;return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){canStore=false;}}
+let S=load()||{step:'start',i:0,res:[],who:null,ts:null};
+try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');}catch(e){canStore=false;}
+
+const app=document.getElementById('app');
+const $=(sel,root)=>(root||document).querySelector(sel);
+
+function collect(root){
+  const a={};
+  root.querySelectorAll('[name]').forEach(el=>{
+    const k=el.name;
+    if(el.type==='radio'){ if(!(k in a)) a[k]=null; if(el.checked) a[k]=+el.value; }
+    else if(el.type==='checkbox'){ if(!a[k]) a[k]=[]; if(el.checked) a[k].push(+el.value); }
+    else if(el.tagName==='SELECT'){ a[k]=el.value===''?null:+el.value; }
+    else a[k]=el.value;
+  });
+  return a;
+}
+const isEmpty=a=>Object.values(a).every(v=>v===null||v===''||(Array.isArray(v)&&!v.length)||(typeof v==='string'&&!v.trim()));
+
+function view(){
+  if(S.step==='start') start();
+  else if(S.step==='q') question();
+  else done();
+}
+
+function start(){
+  app.innerHTML=`<section class="card">
+    <h2>Avant de commencer</h2>
+    <ul class="rules">
+      <li>15 questions : 10 valent 1 point et 5 valent 2 points. La note finale est sur 20.</li>
+      <li>Prends ton temps : il n'y a pas de limite de temps.</li>
+      <li>Tu as une seule tentative. Quand tu valides une réponse, tu ne peux plus la modifier.</li>
+      <li>Tu ne peux pas revenir à une question précédente ni recommencer le questionnaire.</li>
+      <li>La correction n'est pas affichée pendant le questionnaire. Garde ton Doc 1 et ton Doc 2 sous les yeux.</li>
+    </ul>
+    <form id="f" class="fields" autocomplete="off">
+      <label for="prenom">Prénom<input type="text" id="prenom" maxlength="40"></label>
+      <label for="classe">Classe<input type="text" id="classe" maxlength="12" placeholder="ex. 4B"></label>
+    </form>
+    <button class="btn" id="go" disabled>Commencer le questionnaire</button>
+    ${canStore?'':'<p class="warn">Ton navigateur bloque l\'enregistrement. Ne recharge pas la page pendant le questionnaire.</p>'}
+  </section>`;
+  const ids=['prenom','classe'];
+  const go=$('#go');
+  const check=()=>{go.disabled=!ids.every(i=>$('#'+i).value.trim());};
+  ids.forEach(i=>$('#'+i).addEventListener('input',check));
+  $('#f').addEventListener('submit',e=>e.preventDefault());
+  go.addEventListener('click',()=>{
+    S.who={prenom:$('#prenom').value.trim(),classe:$('#classe').value.trim()};
+    S.step='q';S.i=0;S.res=[];save();view();window.scrollTo(0,0);
+  });
+}
+
+function question(){
+  const i=S.i,q=Q[i],last=i===Q.length-1;
+  app.innerHTML=`<section class="card">
+    <div class="peas" role="img" aria-label="Question ${i+1} sur ${Q.length}">${Q.map((_,k)=>`<span class="pea${k<i?' done':k===i?' now':''}"></span>`).join('')}</div>
+    <div class="meta"><span>Question ${i+1} sur ${Q.length}</span><span>${q.k} point${q.k>1?'s':''}</span></div>
+    <p class="sec">${SECTIONS[q.sec]}</p>
+    <h2 class="prompt" id="pr" tabindex="-1">${q.prompt}</h2>
+    ${q.hint?`<p class="hint">${q.hint}</p>`:''}
+    <form id="qf" class="q" autocomplete="off">${q.render()}
+      <div class="actions">
+        <button type="button" class="btn" id="go">${last?'Valider et voir ma note':'Valider ma réponse'}</button>
+        <div class="confirm" id="bar" hidden>
+          <p id="msg"></p>
+          <div class="row"><button type="button" class="btn" id="yes">Oui, valider</button><button type="button" class="btn ghost" id="no">Je reprends ma réponse</button></div>
+        </div>
+        <p class="note">Une réponse validée ne peut plus être modifiée.</p>
+      </div>
+    </form>
+  </section>`;
+  const form=$('#qf'),go=$('#go'),bar=$('#bar');
+  form.addEventListener('submit',e=>e.preventDefault());
+  go.addEventListener('click',()=>{
+    const empty=isEmpty(collect(form));
+    $('#msg').textContent=empty?'Tu n\'as rien répondu : cette question vaudra 0 point. Valider quand même ?':'Cette réponse sera définitive. Tu ne pourras plus la changer.';
+    bar.hidden=false;go.hidden=true;$('#no').focus();
+  });
+  $('#no').addEventListener('click',()=>{bar.hidden=true;go.hidden=false;go.focus();});
+  $('#yes').addEventListener('click',()=>{
+    if(S.res.length!==S.i)return;
+    const a=collect(form);
+    S.res.push({pts:score(q,a),ans:a});
+    S.i++;
+    if(S.i>=Q.length){S.step='done';S.ts=Date.now();}
+    save();view();window.scrollTo(0,0);
+  });
+  $('#pr').focus({preventScroll:true});
+}
+
+function done(){
+  const total=Math.round(S.res.reduce((s,r)=>s+r.pts,0)*100)/100;
+  const when=new Date(S.ts||Date.now()).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
+  const line=`${S.who.prenom} (${S.who.classe}) · Les pois de Mendel (version adaptée) · ${fmt(total)} / 20 · ${when}\nDétail : `+S.res.map((r,k)=>`Q${k+1} ${fmt(r.pts)}`).join(' | ');
+  app.innerHTML=`<section class="card">
+    <p class="sec">Questionnaire terminé</p>
+    <p class="who" id="who"></p>
+    <p class="score" aria-label="Note : ${fmt(total)} sur 20">${fmt(total)}<small> / 20</small></p>
+    <p class="who" id="when"></p>
+    <ul class="tiles" id="tiles"></ul>
+    <p class="legend"><span>✓ point entier</span><span>~ point partiel</span><span>✗ aucun point</span></p>
+    <div class="actions">
+      <button type="button" class="btn" id="cp">Copier mon résultat</button>
+      <div class="copybox" id="cb"></div>
+      <p class="note">Montre cet écran à ton professeur. Le résultat est enregistré sur cet appareil et le questionnaire ne peut pas être refait.</p>
+    </div>
+  </section>`;
+  $('#who').textContent=`${S.who.prenom} · ${S.who.classe}`;
+  $('#when').textContent=when;
+  const ul=$('#tiles');
+  S.res.forEach((r,k)=>{
+    const kq=Q[k].k||1;const st=r.pts>=kq?'full':r.pts>0?'mid':'zero';
+    const li=document.createElement('li');li.className='tile '+st;
+    li.setAttribute('aria-label',`Question ${k+1} : ${fmt(r.pts)} sur ${kq}`);
+    const n=document.createElement('span');n.className='tn';n.textContent='Q'+(k+1);
+    const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=st==='full'?'✓':st==='mid'?'~':'✗';
+    const p=document.createElement('span');p.className='tp';p.textContent=fmt(r.pts)+' / '+kq;
+    li.append(n,s,p);ul.append(li);
+  });
+  const cb=$('#cb');cb.textContent=line;
+  $('#cp').addEventListener('click',()=>{
+    const ok=()=>{$('#cp').textContent='Copié';};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(cb);const s=getSelection();s.removeAllRanges();s.addRange(r);};
+    try{navigator.clipboard.writeText(line).then(ok,sel);}catch(e){sel();}
+  });
+}
+
+view();
+</script>
+
+</body></html>
