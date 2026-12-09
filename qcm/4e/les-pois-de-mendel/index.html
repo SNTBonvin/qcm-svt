@@ -114,6 +114,10 @@ tbody th{font-weight:400}
 .tile.zero{background:var(--bad-soft); color:var(--bad)}
 .legend{display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--ink-2); font-size:.88rem; margin:0 0 6px}
 .copybox{margin:10px 0 0; padding:12px; border:1.5px dashed var(--line); border-radius:10px; font-size:.92rem; white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; background:var(--field)}
+.prof{margin-top:6px; color:var(--ink-2); font-size:.9rem}
+.prof summary{cursor:pointer}
+.profrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.profrow input{width:10rem; max-width:100%}
 @media (prefers-reduced-motion: no-preference){ .opt{transition:background .12s,border-color .12s} }
 </style>
 
@@ -229,6 +233,8 @@ const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
 /*DATA-END*/
 
 const KEY='pois-mendel-v1';
+const CODE_HASH=193450104;
+const hc=s=>{let x=5381;for(const c of String(s).trim().toUpperCase()){x=((x<<5)+x+c.charCodeAt(0))>>>0;}return x;};
 let canStore=true;
 function load(){try{const s=localStorage.getItem(KEY);const o=s?JSON.parse(s):null;return o&&Array.isArray(o.res)?o:null;}catch(e){canStore=false;return null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){canStore=false;}}
@@ -337,6 +343,10 @@ function done(){
       <button type="button" class="btn" id="cp">Copier mon résultat</button>
       <div class="copybox" id="cb"></div>
       <p class="note">Montre cet écran à ton professeur. Le résultat est enregistré sur cet appareil et le questionnaire ne peut pas être refait.</p>
+      <details class="prof"><summary>Réservé au professeur</summary>
+        <div class="profrow"><label for="pc" class="sr">Code professeur</label><input type="password" id="pc" autocomplete="off" placeholder="Code"><button type="button" class="btn ghost" id="pbtn">Réinitialiser</button></div>
+        <p class="note" id="pmsg" hidden></p>
+      </details>
     </div>
   </section>`;
   $('#who').textContent=`${S.who.prenom} · ${S.who.classe}`;
@@ -357,6 +367,14 @@ function done(){
     const sel=()=>{const r=document.createRange();r.selectNodeContents(cb);const s=getSelection();s.removeAllRanges();s.addRange(r);};
     try{navigator.clipboard.writeText(line).then(ok,sel);}catch(e){sel();}
   });
+  const resetNow=()=>{
+    if(hc($('#pc').value)===CODE_HASH){
+      try{localStorage.removeItem(KEY);}catch(e){}
+      S={step:'start',i:0,res:[],who:null,ts:null};view();window.scrollTo(0,0);
+    }else{const m=$('#pmsg');m.textContent='Code incorrect.';m.hidden=false;}
+  };
+  $('#pbtn').addEventListener('click',resetNow);
+  $('#pc').addEventListener('keydown',e=>{if(e.key==='Enter')resetNow();});
 }
 
 view();
