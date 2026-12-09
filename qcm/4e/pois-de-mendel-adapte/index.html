@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Pois de Mendel adapté</title>
+<title>Les pois de Mendel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
 *{box-sizing:border-box}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--font-body); font-size:1.2rem; line-height:1.9; letter-spacing:.02em; word-spacing:.1em;
+  font-family:var(--font-body); font-size:1.0625rem; line-height:1.65;
   padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:24px 56px;
 }
@@ -49,13 +49,13 @@ h2{font-family:var(--font-display); font-weight:600; font-size:1.35rem; line-hei
 .chromo-a{fill:var(--field); stroke:var(--ink-2); stroke-width:1.5}
 .band-v{fill:var(--violet)} .band-w{fill:var(--surface); stroke:var(--ink-2); stroke-width:1.2}
 
-.peas{display:grid; grid-template-columns:repeat(15,1fr); gap:4px; margin:0 0 8px}
+.peas{display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin:0 0 8px}
 .pea{aspect-ratio:1; border-radius:50%; border:2px solid var(--pod); background:transparent}
 .pea.done{background:var(--pod)}
 .pea.now{border-color:var(--violet); background:var(--violet-soft)}
 .meta{display:flex; justify-content:space-between; gap:4px 12px; flex-wrap:wrap; color:var(--ink-2); font-size:.9rem; margin-bottom:20px}
 .sec{font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--violet-text); margin:0 0 8px}
-.prompt{font-size:1.35rem; line-height:1.6; margin:0 0 6px; font-weight:700; text-wrap:pretty}
+.prompt{font-size:1.2rem; line-height:1.5; margin:0 0 6px; font-weight:700; text-wrap:pretty}
 .prompt:focus{outline:none}
 .hint{margin:0 0 14px; color:var(--ink-2); font-size:.95rem}
 .q{margin-top:16px; display:flex; flex-direction:column; gap:18px}
@@ -63,7 +63,7 @@ h2{font-family:var(--font-display); font-weight:600; font-size:1.35rem; line-hei
 fieldset.grp{border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:8px}
 fieldset.grp legend{padding:0; margin-bottom:6px; font-weight:700}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-.opt{display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border:1.5px solid var(--line); border-radius:10px; cursor:pointer; background:var(--surface)}
+.opt{display:flex; align-items:flex-start; gap:12px; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; cursor:pointer; background:var(--surface)}
 .opt:hover{background:var(--field)}
 .opt input{flex:none; width:1.2rem; height:1.2rem; margin:.2rem 0 0; accent-color:var(--violet)}
 .opt:has(input:checked){border-color:var(--violet); background:var(--violet-soft)}
@@ -114,6 +114,10 @@ tbody th{font-weight:400}
 .tile.zero{background:var(--bad-soft); color:var(--bad)}
 .legend{display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--ink-2); font-size:.88rem; margin:0 0 6px}
 .copybox{margin:10px 0 0; padding:12px; border:1.5px dashed var(--line); border-radius:10px; font-size:.92rem; white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; background:var(--field)}
+.prof{margin-top:6px; color:var(--ink-2); font-size:.9rem}
+.prof summary{cursor:pointer}
+.profrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.profrow input{width:10rem; max-width:100%}
 @media (prefers-reduced-motion: no-preference){ .opt{transition:background .12s,border-color .12s} }
 </style>
 
@@ -127,7 +131,7 @@ tbody th{font-weight:400}
     </svg>
     <div>
       <h1>Les pois de Mendel</h1>
-      <div class="sub">Questionnaire adapté, noté sur 20 · SVT, 4ème</div>
+      <div class="sub">Questionnaire noté sur 20 · SVT, 4ème</div>
     </div>
   </header>
   <main id="app"></main>
@@ -163,57 +167,74 @@ const YN=['Oui','Non'];
 const ALL=['violet','blanc','violet et blanc'];
 
 const Q=[
-/*1*/{k:1,sec:0,prompt:`Quelle est la couleur des fleurs des deux parents ?`,hint:`Coche les 2 bonnes réponses.`,
- render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs roses','Fleurs jaunes'],'Couleur des parents'),
+/*1*/{sec:0,prompt:`Quels sont les caractères des deux parents croisés (couleur des fleurs) ?`,hint:`Coche toutes les bonnes réponses.`,
+ render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs roses','Fleurs jaunes'],'Caractères des parents'),
  parts:[{w:1,g:a=>same(a.p,[0,1])}]},
-/*2*/{k:1,sec:0,prompt:`Quelle est la couleur des fleurs de la 1ère génération ?`,
- render:()=>R('c',['Toutes violettes','Toutes blanches','Violet clair (un mélange)','Violettes et blanches']),
+/*2*/{sec:0,prompt:`Quel est le caractère de tous les individus de la 1ère génération ?`,
+ render:()=>R('c',['Fleurs violettes','Fleurs blanches','Fleurs violet clair (un mélange)','Une partie violettes, une partie blanches']),
  parts:[{w:1,g:a=>a.c===0}]},
-/*3*/{k:1,sec:0,prompt:`Que devient le caractère « blanc » en 1ère génération ? Revient-il en 2ème génération ?`,
- render:()=>R('a',['Il disparaît','Il reste visible chez la moitié des plantes','Il se mélange au violet'],'En 1ère génération, le blanc…')+R('b',YN,'Revient-il en 2ème génération ?'),
+/*3*/{sec:0,prompt:`Que devient le caractère « blanc » en 1ère génération ? Réapparaît-il en 2ème génération ?`,
+ render:()=>R('a',['Il disparaît : aucune fleur blanche','Il est présent chez la moitié des plantes','Il se mélange au violet (violet clair)'],'En 1ère génération, le caractère « blanc »…')+R('b',YN,'Réapparaît-il en 2ème génération ?'),
  parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===0}]},
-/*4*/{k:1,sec:0,prompt:`Une plante violette a des descendants blancs. Que peux-tu en déduire ?`,
- render:()=>R('t',['Elle a changé de couleur','Elle a un allèle blanc, mais il est caché','Les descendants viennent d\'une autre plante','Elle n\'a aucune information « blanc »']),
+/*4*/{sec:0,prompt:`Mendel pensait que les caractères des parents se mélangent, comme de la peinture bleue et de la peinture jaune. Les résultats confirment-ils cette hypothèse ? Justifie.`,
+ render:()=>R('a',YN,'Les résultats confirment-ils cette hypothèse ?')+R('j',['Les parents transmettent chacun la moitié de leur couleur','Les fleurs de 1ère génération sont violet clair, entre le violet et le blanc','Les fleurs de 1ère génération sont toutes violettes et le blanc réapparaît ensuite : il n\'y a pas de couleur intermédiaire','Les fleurs de 2ème génération sont toutes blanches'],'Justifie : quelle observation du Doc 1 le montre ?'),
+ parts:[{w:.5,g:a=>a.a===1},{w:.5,g:a=>a.j===2}]},
+/*5*/{sec:0,prompt:`Une plante violette de 1ère génération a des descendants blancs. Que peux-tu en déduire ?`,
+ render:()=>R('t',['Elle a changé de couleur pendant la reproduction','Elle possède l\'information « blanc » (un allèle blanc) sans que cela se voie','Les descendants blancs viennent d\'une autre plante','Elle ne possède aucune information sur la couleur blanche']),
  parts:[{w:1,g:a=>a.t===1}]},
-/*5*/{k:1,sec:1,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
+/*6*/{sec:0,prompt:`Observe les graines rondes et ridées. Obtient-on le même type de résultat que pour les fleurs ?`,
+ render:()=>R('r',['Oui : en 1ère génération un seul caractère apparaît, l\'autre réapparaît en 2ème génération','Non : les graines de 1ère génération sont intermédiaires entre rondes et ridées','Non : les deux caractères sont visibles ensemble sur chaque graine']),
+ parts:[{w:1,g:a=>a.r===0}]},
+/*7*/{sec:1,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
  render:()=>`<p class="fill">Un gène est un morceau de ${SEL('a',['chromosome','cellule','noyau','protéine'],'premier mot à choisir',1)} qui porte une ${SEL('b',['information','couleur','cellule','maladie'],'deuxième mot à choisir',1)}.</p>`,
  parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===0}]},
-/*6*/{k:1,sec:2,prompt:`Combien d'exemplaires du gène « couleur » possède chaque cellule ? Où sont-ils ?`,
- render:()=>R('n',['1 exemplaire','2 exemplaires','3 exemplaires','4 exemplaires'],'Nombre d\'exemplaires')+R('o',['Les deux sur le même chromosome','Un sur chaque chromosome de la paire','Dans le cytoplasme de la cellule'],'Où sont-ils ?'),
+/*8*/{sec:1,prompt:`Pour un caractère héréditaire, un descendant reçoit-il de l'information d'un seul parent ou des deux ?`,
+ render:()=>R('p',['D\'un seul parent','Des deux parents']),
+ parts:[{w:1,g:a=>a.p===1}]},
+/*9*/{sec:2,prompt:`Combien d'exemplaires du gène « couleur de la fleur » possède chaque cellule ? Où sont-ils situés ?`,
+ render:()=>R('n',['1 exemplaire','2 exemplaires','3 exemplaires','4 exemplaires'],'Nombre d\'exemplaires')+R('o',['Tous les deux sur le même chromosome','Un sur chaque chromosome de la paire','Dans le cytoplasme de la cellule'],'Où sont-ils situés ?'),
  parts:[{w:.5,g:a=>a.n===1},{w:.5,g:a=>a.o===1}]},
-/*7*/{k:1,sec:2,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
- render:()=>`<p class="fill">Les versions d'un même gène s'appellent des ${SEL('a',['allèles','chromosomes','phénotypes','génotypes'],'mot à choisir 1',1)}. Ici, il y a l'${SEL('b',['allèle','ovule','ADN','embryon'],'mot à choisir 2',1)} violet et l'${SEL('c',['allèle','ovule','ADN','embryon'],'mot à choisir 3',1)} blanc.</p>`,
+/*10*/{sec:2,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
+ render:()=>`<p class="fill">Les différentes versions d'un même gène s'appellent des ${SEL('a',['allèles','chromosomes','phénotypes','génotypes'],'mot à choisir 1',1)}. Ici, il y a l'${SEL('b',['allèle','ovule','ADN','embryon'],'mot à choisir 2',1)} violet et l'${SEL('c',['allèle','ovule','ADN','embryon'],'mot à choisir 3',1)} blanc.</p>`,
  parts:[{w:.5,g:a=>a.a===0},{w:.25,g:a=>a.b===0},{w:.25,g:a=>a.c===0}]},
-/*8*/{k:1,sec:3,prompt:`Une cellule reproductrice (pollen, ovule) contient 1 ou 2 exemplaires du gène ? Pourquoi ?`,hint:`Indice : c'est comme la reproduction humaine.`,
- render:()=>R('n',['1 exemplaire','2 exemplaires'],'Nombre d\'exemplaires')+R('p',['Pour avoir deux fois plus de gènes à chaque génération','Un seul parent transmet son gène','Pour ressembler à un seul parent','Chaque parent en donne 1 : à la fécondation, le descendant en a 2'],'Pourquoi ?'),
+/*11*/{sec:2,prompt:`Complète la phrase.`,hint:`Choisis le bon mot dans chaque liste.`,
+ render:()=>`<p class="fill">Le ${SEL('a',['phénotype','génotype','chromosome','allèle'],'mot à choisir 1',1)} est ce qu'on observe (la couleur de la fleur). Le ${SEL('b',['génotype','phénotype','gène','caractère'],'mot à choisir 2',1)} est la combinaison des ${SEL('c',['allèles','phénotypes','chromosomes','caractères'],'mot à choisir 3',1)} portés par la paire de chromosomes.</p>`,
+ parts:[{w:.25,g:a=>a.a===0},{w:.25,g:a=>a.b===0},{w:.5,g:a=>a.c===0}]},
+/*12*/{sec:3,prompt:`Une cellule reproductrice (pollen, ovule) contient-elle 1 ou 2 exemplaires du gène ? Pourquoi ?`,hint:`Indice : c'est le même principe que la reproduction humaine.`,
+ render:()=>R('n',['1 exemplaire','2 exemplaires'],'Nombre d\'exemplaires')+R('p',['Pour avoir deux fois plus de gènes à chaque génération','Parce qu\'un seul des deux parents transmet son gène','Pour que le descendant ressemble à un seul de ses parents','Chaque parent donne une cellule reproductrice : à la fécondation elles s\'unissent et l\'individu retrouve 2 exemplaires'],'Pourquoi ?'),
  parts:[{w:.5,g:a=>a.n===0},{w:.5,g:a=>a.p===3}]},
-/*9*/{k:1,sec:3,prompt:`On croise un parent violet (violet / violet) et un parent blanc (blanc / blanc). Quel allèle donne chaque parent ?`,
+/*13*/{sec:3,prompt:`On croise un parent violet (violet / violet) et un parent blanc (blanc / blanc). Quel allèle donne chaque parent ?`,
  render:()=>R('a',ALL,'Le parent violet donne l\'allèle…')+R('b',ALL,'Le parent blanc donne l\'allèle…'),
  parts:[{w:.5,g:a=>a.a===0},{w:.5,g:a=>a.b===1}]},
-/*10*/{k:2,sec:3,prompt:`Quels allèles ont les plantes de 1ère génération ? Complète le tableau.`,hint:`Complète la dernière ligne avec les listes.`,
+/*14*/{sec:3,prompt:`Quels allèles possèdent les plantes de 1ère génération ? Ajoute-les dans le tableau.`,hint:`Complète la dernière ligne avec les listes déroulantes.`,
  render:()=>TBL(['Phénotype de la fleur','Génotype de la fleur'],[['Fleur violette','violet / violet'],['Fleur blanche','blanc / blanc'],[`Fleur de 1ère génération : ${SEL('f',['violette','blanche','violet clair'],'Phénotype des fleurs de 1ère génération')}`,SEL('g',G3,'Génotype des plantes de 1ère génération')]]),
  parts:[{w:.5,g:a=>a.f===0},{w:.5,g:a=>a.g===1}]},
-/*11*/{k:2,sec:3,prompt:`Ces plantes sont violettes mais ont un allèle blanc. Que se passe-t-il quand les deux allèles sont présents ?`,
- render:()=>R('t',['L\'allèle blanc s\'exprime, l\'allèle violet est masqué','Les deux s\'expriment : la fleur est violet clair','L\'allèle violet s\'exprime, l\'allèle blanc est masqué','Les deux allèles disparaissent']),
+/*15*/{sec:3,prompt:`Ces plantes sont toutes violettes alors qu'elles possèdent un allèle blanc. Que peux-tu dire de l'effet de chaque allèle quand les deux sont présents ?`,
+ render:()=>R('t',['L\'allèle blanc s\'exprime, l\'allèle violet est masqué','Les deux allèles s\'expriment : la fleur est violet clair','L\'allèle violet s\'exprime, l\'allèle blanc est présent mais masqué','Les deux allèles disparaissent']),
  parts:[{w:1,g:a=>a.t===2}]},
-/*12*/{k:1,sec:4,prompt:`Deux plantes de 1ère génération (violet / blanc) sont croisées. Quels allèles peut transmettre chacune ?`,
+/*16*/{sec:3,prompt:`Deux plantes violettes ont-elles forcément le même génotype ? Donne un exemple.`,
+ render:()=>R('n',YN,'Ont-elles forcément le même génotype ?')+`<div><p class="hint" style="margin:0 0 8px">Exemple : deux plantes violettes de génotypes différents.</p><div class="pair"><label>Plante A ${SEL('x',G3,'Génotype de la plante A')}</label><label>Plante B ${SEL('y',G3,'Génotype de la plante B')}</label></div></div>`,
+ parts:[{w:.5,g:a=>a.n===1},{w:.5,g:a=>a.x!==null&&a.y!==null&&a.x!==a.y&&a.x<2&&a.y<2}]},
+/*17*/{sec:4,prompt:`Deux plantes de 1ère génération (violet / blanc) sont croisées. Quels allèles peut transmettre chacune d'elles ?`,
  render:()=>R('t',['Uniquement l\'allèle violet','Uniquement l\'allèle blanc','Soit l\'allèle violet, soit l\'allèle blanc','Les deux allèles à la fois']),
  parts:[{w:1,g:a=>a.t===2}]},
-/*13*/{k:2,sec:4,prompt:`Complète l'échiquier de croisement : choisis le génotype de chaque case.`,hint:`Les parents sont deux plantes violet / blanc.`,
+/*18*/{sec:4,prompt:`Complète l'échiquier de croisement : écris dans chaque case le génotype obtenu.`,hint:`Les parents sont deux plantes violet / blanc. Choisis un génotype dans chaque case.`,
  render:()=>TBL(['Cellules reproductrices','violet','blanc'],[['violet',SEL('a',G4,'violet avec violet'),SEL('b',G4,'violet avec blanc')],['blanc',SEL('c',G4,'blanc avec violet'),SEL('d',G4,'blanc avec blanc')]]),
  parts:[{w:.25,g:a=>a.a===0},{w:.25,g:a=>a.b===1||a.b===2},{w:.25,g:a=>a.c===1||a.c===2},{w:.25,g:a=>a.d===3}]},
-/*14*/{k:2,sec:4,prompt:`Quelles fleurs obtient-on en 2ème génération ? Pour avoir une fleur blanche, quel allèle faut-il recevoir de chaque parent ?`,
- render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs violet clair'],'Fleurs obtenues (coche toutes les bonnes réponses)')+R('a',['Un allèle violet de chaque parent','Un allèle blanc de chaque parent','Un allèle blanc d\'un seul parent'],'Pour avoir une fleur blanche, il faut…'),
+/*19*/{sec:4,prompt:`Quels phénotypes obtient-on en 2ème génération ? Pour obtenir une plante blanche, quel allèle doit venir de chaque parent ?`,
+ render:()=>C('p',['Fleurs violettes','Fleurs blanches','Fleurs violet clair'],'Phénotypes obtenus (coche toutes les bonnes réponses)')+R('a',['Un allèle violet de chaque parent','Un allèle blanc de chaque parent','Un allèle blanc d\'un seul parent'],'Pour obtenir une plante blanche, il faut…'),
  parts:[{w:.5,g:a=>same(a.p,[0,1])},{w:.5,g:a=>a.a===1}]},
-/*15*/{k:2,sec:4,prompt:`Pourquoi le « blanc » a-t-il disparu en 1ère génération, puis est revenu en 2ème génération ?`,hint:`Choisis une réponse pour chaque partie.`,
- render:()=>R('a',['L\'allèle blanc a été détruit','L\'allèle blanc est resté présent, caché par l\'allèle violet','L\'allèle blanc est devenu un allèle violet'],'Pourquoi a-t-il disparu en 1ère génération ?')+R('b',['Certaines plantes reçoivent un allèle violet de chaque parent','Une mutation recrée l\'allèle blanc','Certaines plantes reçoivent un allèle blanc de chaque parent : rien ne le cache'],'Pourquoi revient-il en 2ème génération ?'),
+/*20*/{sec:4,prompt:`Pourquoi le caractère « blanc » a-t-il disparu en 1ère génération, puis réapparu en 2ème génération ?`,hint:`Choisis une réponse pour chaque partie.`,
+ render:()=>R('a',['L\'allèle blanc a été détruit lors du croisement','L\'allèle blanc est resté présent, masqué par l\'allèle violet','L\'allèle blanc a été transformé en allèle violet'],'Pourquoi le blanc a-t-il disparu en 1ère génération ?')+R('b',['Certaines plantes reçoivent un allèle violet de chaque parent','Une mutation recrée l\'allèle blanc','Certaines plantes reçoivent un allèle blanc de chaque parent : aucun allèle violet ne le masque'],'Pourquoi réapparaît-il en 2ème génération ?'),
  parts:[{w:.5,g:a=>a.a===1},{w:.5,g:a=>a.b===2}]}
 ];
-function score(q,a){let p=0;q.parts.forEach(x=>{const f=x.g(a);p+=x.w*(f===true?1:f===false?0:(+f||0));});return Math.round(p*(q.k||1)*100)/100;}
+function score(q,a){let p=0;q.parts.forEach(x=>{const f=x.g(a);p+=x.w*(f===true?1:f===false?0:(+f||0));});return Math.round(p*100)/100;}
 const fmt=n=>(Math.round(n*100)/100).toString().replace('.',',');
 /*DATA-END*/
 
-const KEY='pois-mendel-dys-v1';
+const KEY='pois-mendel-v1';
+const CODE_HASH=193450104;
+const hc=s=>{let x=5381;for(const c of String(s).trim().toUpperCase()){x=((x<<5)+x+c.charCodeAt(0))>>>0;}return x;};
 let canStore=true;
 function load(){try{const s=localStorage.getItem(KEY);const o=s?JSON.parse(s):null;return o&&Array.isArray(o.res)?o:null;}catch(e){canStore=false;return null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){canStore=false;}}
@@ -246,8 +267,7 @@ function start(){
   app.innerHTML=`<section class="card">
     <h2>Avant de commencer</h2>
     <ul class="rules">
-      <li>15 questions : 10 valent 1 point et 5 valent 2 points. La note finale est sur 20.</li>
-      <li>Prends ton temps : il n'y a pas de limite de temps.</li>
+      <li>20 questions, 1 point chacune : la note finale est sur 20.</li>
       <li>Tu as une seule tentative. Quand tu valides une réponse, tu ne peux plus la modifier.</li>
       <li>Tu ne peux pas revenir à une question précédente ni recommencer le questionnaire.</li>
       <li>La correction n'est pas affichée pendant le questionnaire. Garde ton Doc 1 et ton Doc 2 sous les yeux.</li>
@@ -274,7 +294,7 @@ function question(){
   const i=S.i,q=Q[i],last=i===Q.length-1;
   app.innerHTML=`<section class="card">
     <div class="peas" role="img" aria-label="Question ${i+1} sur ${Q.length}">${Q.map((_,k)=>`<span class="pea${k<i?' done':k===i?' now':''}"></span>`).join('')}</div>
-    <div class="meta"><span>Question ${i+1} sur ${Q.length}</span><span>${q.k} point${q.k>1?'s':''}</span></div>
+    <div class="meta"><span>Question ${i+1} sur ${Q.length}</span><span>1 point</span></div>
     <p class="sec">${SECTIONS[q.sec]}</p>
     <h2 class="prompt" id="pr" tabindex="-1">${q.prompt}</h2>
     ${q.hint?`<p class="hint">${q.hint}</p>`:''}
@@ -311,7 +331,7 @@ function question(){
 function done(){
   const total=Math.round(S.res.reduce((s,r)=>s+r.pts,0)*100)/100;
   const when=new Date(S.ts||Date.now()).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});
-  const line=`${S.who.prenom} (${S.who.classe}) · Les pois de Mendel (version adaptée) · ${fmt(total)} / 20 · ${when}\nDétail : `+S.res.map((r,k)=>`Q${k+1} ${fmt(r.pts)}`).join(' | ');
+  const line=`${S.who.prenom} (${S.who.classe}) · Les pois de Mendel · ${fmt(total)} / 20 · ${when}\nDétail : `+S.res.map((r,k)=>`Q${k+1} ${fmt(r.pts)}`).join(' | ');
   app.innerHTML=`<section class="card">
     <p class="sec">Questionnaire terminé</p>
     <p class="who" id="who"></p>
@@ -323,18 +343,22 @@ function done(){
       <button type="button" class="btn" id="cp">Copier mon résultat</button>
       <div class="copybox" id="cb"></div>
       <p class="note">Montre cet écran à ton professeur. Le résultat est enregistré sur cet appareil et le questionnaire ne peut pas être refait.</p>
+      <details class="prof"><summary>Réservé au professeur</summary>
+        <div class="profrow"><label for="pc" class="sr">Code professeur</label><input type="password" id="pc" autocomplete="off" placeholder="Code"><button type="button" class="btn ghost" id="pbtn">Réinitialiser</button></div>
+        <p class="note" id="pmsg" hidden></p>
+      </details>
     </div>
   </section>`;
   $('#who').textContent=`${S.who.prenom} · ${S.who.classe}`;
   $('#when').textContent=when;
   const ul=$('#tiles');
   S.res.forEach((r,k)=>{
-    const kq=Q[k].k||1;const st=r.pts>=kq?'full':r.pts>0?'mid':'zero';
+    const st=r.pts>=1?'full':r.pts>0?'mid':'zero';
     const li=document.createElement('li');li.className='tile '+st;
-    li.setAttribute('aria-label',`Question ${k+1} : ${fmt(r.pts)} sur ${kq}`);
+    li.setAttribute('aria-label',`Question ${k+1} : ${fmt(r.pts)} sur 1`);
     const n=document.createElement('span');n.className='tn';n.textContent='Q'+(k+1);
     const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=st==='full'?'✓':st==='mid'?'~':'✗';
-    const p=document.createElement('span');p.className='tp';p.textContent=fmt(r.pts)+' / '+kq;
+    const p=document.createElement('span');p.className='tp';p.textContent=fmt(r.pts)+' / 1';
     li.append(n,s,p);ul.append(li);
   });
   const cb=$('#cb');cb.textContent=line;
@@ -343,6 +367,14 @@ function done(){
     const sel=()=>{const r=document.createRange();r.selectNodeContents(cb);const s=getSelection();s.removeAllRanges();s.addRange(r);};
     try{navigator.clipboard.writeText(line).then(ok,sel);}catch(e){sel();}
   });
+  const resetNow=()=>{
+    if(hc($('#pc').value)===CODE_HASH){
+      try{localStorage.removeItem(KEY);}catch(e){}
+      S={step:'start',i:0,res:[],who:null,ts:null};view();window.scrollTo(0,0);
+    }else{const m=$('#pmsg');m.textContent='Code incorrect.';m.hidden=false;}
+  };
+  $('#pbtn').addEventListener('click',resetNow);
+  $('#pc').addEventListener('keydown',e=>{if(e.key==='Enter')resetNow();});
 }
 
 view();
