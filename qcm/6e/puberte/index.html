@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La puberté : classe les étiquettes</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7fa;--fg:#222;--card:#fff;--bd:#d5d5de;--g:#2e9e5b;--y:#e0a21a;--p:#7b4bb7;--n:#c0346a;--ok:#2e9e5b;--ko:#d6403a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1b22;--fg:#eee;--card:#2a2a34;--bd:#44444f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1b22;--fg:#eee;--card:#2a2a34;--bd:#44444f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,sans-serif}
+h1{font-size:1.25rem;margin:0 0 4px}p.s{margin:0 0 12px;font-size:.9rem;opacity:.8}
+#bank{min-height:64px;padding:10px;border:2px dashed var(--bd);border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){#cols{grid-template-columns:repeat(2,1fr)}}
+.col h2{margin:0;padding:8px;font-size:.9rem;text-align:center;color:#fff;border-radius:10px 10px 0 0}
+.zone{min-height:150px;padding:8px;border:2px solid var(--bd);border-top:0;border-radius:0 0 10px 10px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.zone.over,#bank.over{outline:3px solid var(--p)}
+.tag{padding:7px 11px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);cursor:grab;font-size:.88rem;user-select:none;-webkit-user-select:none}
+.tag.sel{outline:3px solid var(--p)}.tag.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.tag.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+.bar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+button{padding:9px 16px;border:0;border-radius:8px;background:var(--p);color:#fff;font-size:.95rem;cursor:pointer}
+button.alt{background:var(--bd);color:var(--fg)}#msg{font-weight:600}
+</style></head><body>
+<h1>La puberté : remets chaque étiquette dans la bonne colonne</h1>
+<p class="s">Glisse les étiquettes (ou touche une étiquette, puis la colonne) puis clique sur « Vérifier ».</p>
+<div id="bank"></div>
+<div id="cols"></div>
+<div class="bar"><button id="chk">Vérifier</button><button id="rst" class="alt">Recommencer</button><span id="msg"></span></div>
+<script>
+const C=[["naissance","Dès la naissance","var(--n)"],["fille","Changements à la puberté chez la fille","var(--y)"],["garcon","Changements à la puberté chez le garçon","var(--g)"],["deux","Changements à la puberté chez les deux","var(--p)"]];
+const I=[
+["Présence de testicules","naissance"],["Présence d’une vulve","naissance"],["Présence d’un vagin","naissance"],["Présence d’un pénis","naissance"],
+["Développement de la poitrine","fille"],["Augmentation de masse de l’utérus","fille"],["Premiers ovules","fille"],["Augmentation de masse des ovaires","fille"],["Premières règles","fille"],
+["Mue de la voix","garcon"],["Augmentation de masse des testicules","garcon"],["Allongement du pénis","garcon"],["Premières éjaculations","garcon"],["Apparition des poils sur le visage","garcon"],
+["Apparition des poils aux aisselles","deux"],["Modification de la forme du corps","deux"],["Désir d’indépendance et d’autonomie","deux"],["Acné","deux"],["Capacité à se reproduire","deux"],["Variation des émotions","deux"],["Plus grande préoccupation de l’apparence","deux"],["Poussée de croissance","deux"],["Cheveux gras","deux"],["Apparition des poils pubiens","deux"]];
+const bank=document.getElementById("bank"),cols=document.getElementById("cols"),msg=document.getElementById("msg");
+let sel=null,drag=null;
+C.forEach(([k,t,c])=>{const d=document.createElement("div");d.className="col";d.innerHTML=`<h2 style="background:${c}">${t}</h2><div class="zone" data-cat="${k}"></div>`;cols.appendChild(d)});
+const targets=[bank,...document.querySelectorAll(".zone")];
+function place(z){const t=drag||sel;if(!t)return;z.appendChild(t);t.classList.remove("ok","ko","sel");sel=null;msg.textContent=""}
+targets.forEach(z=>{z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over")});z.addEventListener("dragleave",()=>z.classList.remove("over"));z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");place(z)});z.addEventListener("click",e=>{if(e.target===z&&sel)place(z)})});
+function build(){bank.innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.innerHTML="");msg.textContent="";sel=null;
+[...I].sort(()=>Math.random()-.5).forEach(([t,c])=>{const e=document.createElement("div");e.className="tag";e.textContent=t;e.dataset.cat=c;e.draggable=true;
+e.addEventListener("dragstart",()=>{drag=e});e.addEventListener("dragend",()=>{drag=null});
+e.addEventListener("click",ev=>{ev.stopPropagation();if(sel&&sel!==e&&e.parentNode.classList.contains("zone")&&false)return;if(sel===e){e.classList.remove("sel");sel=null}else{if(sel)sel.classList.remove("sel");sel=e;e.classList.add("sel")}});
+bank.appendChild(e)})}
+document.getElementById("chk").onclick=()=>{let ok=0,ko=0;document.querySelectorAll(".zone .tag").forEach(t=>{const g=t.parentNode.dataset.cat===t.dataset.cat;t.classList.toggle("ok",g);t.classList.toggle("ko",!g);g?ok++:ko++});
+const left=bank.children.length;msg.textContent=ko===0&&left===0?"Bravo, tout est juste ! 🎉":`${ok} juste(s), ${ko} à corriger, ${left} à placer.`};
+document.getElementById("rst").onclick=build;
+build();
+</script></body></html>
