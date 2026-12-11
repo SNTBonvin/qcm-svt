@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Révisions 6e : mouvement et vitesse</title>
+<meta name="claude:search" content="Quiz de révision interactif pour des élèves de 6e sur le mouvement, la trajectoire et la vitesse. L’élève choisit ses réponses, voit la correction et obtient un score. Une page de questions à choix multiples en cartes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2033;--bd:#cfd4e4;--ac:#2f55c8;--ok:#d9f2df;--ko:#fbdede;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161f;--card:#1e2130;--tx:#eef0f8;--bd:#3a4058;--ac:#8fa8ff;--ok:#1f4a2c;--ko:#5a2a2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161f;--card:#1e2130;--tx:#eef0f8;--bd:#3a4058;--ac:#8fa8ff;--ok:#1f4a2c;--ko:#5a2a2e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;display:block;width:100%;text-align:left;margin-top:8px;cursor:pointer}
+button.ok{background:var(--ok)}button.ko{background:var(--ko)}
+button:disabled{cursor:default}
+h1{color:var(--ac);font-size:1.4rem}
+#score{font-weight:700;font-size:1.2rem;text-align:center}
+</style></head><body><main>
+<h1>Révisions 6e : mouvement et vitesse</h1>
+<p>Clique sur la bonne réponse.</p>
+<div id="quiz"></div>
+<p id="score" aria-live="polite"></p>
+<button id="again">Recommencer</button>
+</main>
+<script>
+// [question, bonne réponse, autres réponses]
+const Q=[
+["Le mouvement d’un objet dépend de la position de…","l’observateur","l’objet voisin","la Lune"],
+["Un objet est en mouvement si…","sa position change par rapport à l’observateur","sa couleur change","il fait du bruit"],
+["Lina est assise dans un bus qui roule. Par rapport au conducteur, elle est…","immobile","en mouvement"],
+["Et par rapport à une personne sur le trottoir, Lina est…","en mouvement","immobile"],
+["La trajectoire d’un objet, c’est…","l’ensemble de ses positions au cours du temps","sa vitesse","la durée de son trajet"],
+["La vitesse en km/h est la distance en kilomètres parcourue en…","une heure","une minute","une seconde"],
+["Un cycliste roule à 15 km/h. Il parcourt…","15 km en 1 heure","1 km en 15 heures","15 m en 1 seconde"],
+["L’unité légale de la vitesse est…","le mètre par seconde (m/s)","le kilomètre par heure (km/h)","le mètre (m)"],
+["Une joggeuse court à 2 m/s. Cela signifie qu’elle parcourt…","2 mètres en 1 seconde","1 mètre en 2 secondes","2 kilomètres en 1 heure"],
+["1 heure est égale à…","3 600 secondes","60 secondes","100 secondes"],
+["1 kilomètre est égal à…","1 000 mètres","100 mètres","10 mètres"]];
+const quiz=document.getElementById('quiz'),score=document.getElementById('score');
+function start(){
+ quiz.textContent='';score.textContent='';let good=0,done=0;
+ Q.forEach(([q,a,...w],i)=>{
+  const d=document.createElement('div');d.className='q';
+  const p=document.createElement('p');p.textContent=(i+1)+'. '+q;d.append(p);
+  [a,...w].sort(()=>Math.random()-.5).forEach(t=>{
+   const b=document.createElement('button');b.textContent=t;
+   b.onclick=()=>{
+    d.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===a){x.className='ok';x.textContent+=' ✓'}});
+    if(t===a)good++;else{b.className='ko';b.textContent+=' ✗'}
+    if(++done===Q.length)score.textContent='Ton score : '+good+' / '+Q.length;
+   };
+   d.append(b);
+  });
+  quiz.append(d);
+ });
+}
+document.getElementById('again').onclick=()=>{start();scrollTo(0,0)};
+start();
+</script></body></html>
