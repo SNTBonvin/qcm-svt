@@ -172,5 +172,13 @@
     "slug": "puberte",
     "chemin": "/qcm/6e/puberte/",
     "date": "2026-12-10T20:15:36.557Z"
+  },
+  {
+    "titre": "Devoirs faits",
+    "domaine": "Devoirs faits",
+    "niveau": "6e",
+    "slug": "df",
+    "chemin": "/qcm/6e/df/",
+    "date": "2026-12-11T12:04:59.597Z"
   }
 ]
